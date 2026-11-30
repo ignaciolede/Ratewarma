@@ -33,7 +33,7 @@ create table if not exists public.rw_visits (
   user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
   id         text not null,
   spot_id    text not null,
-  score      smallint not null check (score between 1 and 10),
+  score      numeric(4,2) not null check (score between 1 and 10), -- hasta dos decimales (8,75)
   visited_on date not null,
   format     text,   -- pan árabe, lafa, al plato…
   meat       text,   -- pollo, carne, cordero, mixto…
@@ -46,6 +46,8 @@ create table if not exists public.rw_visits (
   foreign key (user_id, spot_id) references public.rw_spots (user_id, id) on delete cascade
 );
 create index if not exists rw_visits_spot_idx on public.rw_visits (user_id, spot_id);
+-- si la tabla se creó antes con notas enteras: pasa a dos decimales
+alter table public.rw_visits alter column score type numeric(4,2);
 
 -- ---------- wishlist ----------
 create table if not exists public.rw_wishlist (

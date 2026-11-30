@@ -101,7 +101,7 @@
   }
   function visitFrom(r) {
     return {
-      id: r.id, cafeId: r.spot_id, score: r.score, date: r.visited_on,
+      id: r.id, cafeId: r.spot_id, score: Number(r.score), date: r.visited_on,
       format: str(r.format), meat: str(r.meat),
       aspects: r.aspects || {}, text: str(r.review), food: r.extra || null, createdAt: Number(r.created_at)
     };

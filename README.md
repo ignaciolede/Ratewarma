@@ -17,7 +17,7 @@ Las reviews de shawarma van en tablas propias (`rw_spots`, `rw_visits`, `rw_wish
 
 ### Lo único que hay que hacer una vez
 
-1. **Crear las tablas**: en Supabase → **SQL Editor** → New query → pegá todo `supabase/ratewarma.sql` → **Run**. Se puede correr de nuevo sin romper nada. (Hasta que se corra, la app avisa "Falta crear las tablas".)
+1. **Crear las tablas**: en Supabase → **SQL Editor** → New query → pegá todo `supabase/ratewarma.sql` → **Run**. Se puede correr de nuevo sin romper nada. (Hasta que se corra, la app avisa "Falta crear las tablas".) Si lo corriste antes de que las notas aceptaran decimales, corré también `supabase/decimales.sql`.
 2. **Links de los mails** (opcional, para confirmar cuenta o recuperar contraseña desde Ratewarma): en **Authentication → URL Configuration → Redirect URLs**, agregá `https://ignaciolede.github.io/Ratewarma/`. Sin esto, esos links vuelven a Directo al grano (la cuenta sirve igual en las dos).
 
 `supabase/functions/maps-link/index.ts` es una copia de referencia de la función que ya está deployada; no hace falta volver a deployarla.
@@ -34,7 +34,7 @@ y entrá a `http://localhost:3000/` (o `:8000`).
 
 ## Qué se puntúa
 
-1. **Nota 1–10** (obligatoria): ordena el ranking. Bandas: 9–10 **De culto**, 7–8 **Vuelvo seguro**, 5–6 **Zafa**, 1–4 **No vuelvo**.
+1. **Nota 1–10, con hasta dos decimales** (8,75; obligatoria): ordena el ranking. Bandas: 9–10 **De culto**, 7–8 **Vuelvo seguro**, 5–6 **Zafa**, 1–4 **No vuelvo**.
 2. **Aspectos en fueguitos 1–5** (opcionales): Carne, Pan, Salsas, Tamaño, Precio/calidad. No suman a la nota: la explican.
 3. **¿De qué?**: pollo, carne, cordero, mixto, falafel, kafta. **¿Cómo vino?**: pan árabe, lafa, al plato, box, baguette, durum.
 4. **La review**: texto libre, solo lo ves vos.
